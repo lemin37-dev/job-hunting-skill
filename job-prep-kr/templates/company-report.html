@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{회사명}} 기업 리서치</title>
+<!--
+  작성 규칙
+  - {{…}} 자리를 모두 채운다. 반복되는 행(tr, li)은 필요한 만큼 복제한다.
+  - 모든 사실 옆에 출처 번호 [n]을 달고, 맨 아래 출처 목록에 링크를 적는다.
+  - 외부 CSS, JS, 폰트를 불러오지 않는다.
+-->
+<style>
+  :root { --bg:#fff; --fg:#1f2328; --muted:#5f6670; --line:#e4e7eb; --card:#f7f8fa; --accent:#2f6fed; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#16181c; --fg:#e6e8eb; --muted:#9aa1ab; --line:#2c3036; --card:#1e2126; --accent:#6ea0ff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+         line-height:1.6; font-size:15px; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+  header h1 { font-size: 24px; margin: 0 0 4px; }
+  header .meta { color: var(--muted); font-size: 13px; }
+  .oneliner { margin-top: 16px; background: var(--card); border-left: 4px solid var(--accent);
+              border-radius: 8px; padding: 12px 16px; font-size: 16px; font-weight: 600; }
+  h2 { font-size: 18px; margin: 36px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  table { width:100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align:left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  .grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 14px; }
+  .card strong { display:block; margin-bottom: 4px; }
+  blockquote { margin: 0; padding: 8px 14px; border-left: 3px solid var(--line); color: var(--fg); }
+  sup a { color: var(--accent); text-decoration: none; font-size: 11px; }
+  ol.sources { font-size: 13px; color: var(--muted); padding-left: 20px; }
+  ol.sources a { color: var(--accent); word-break: break-all; }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>{{회사명}}</h1>
+    <div class="meta">조사일 {{YYYY-MM-DD}} · 지원 직무 {{직무}}</div>
+  </header>
+  <div class="oneliner">{{무엇으로 돈을 버는 회사인지 한 문장}}</div>
+
+  <h2>기본 정보</h2>
+  <table>
+    <tbody>
+      <tr><th style="width:120px">설립</th><td>{{설립 연도}}<sup><a href="#s1">[1]</a></sup></td></tr>
+      <tr><th>규모</th><td>{{직원 수, 공시된 매출}}</td></tr>
+      <tr><th>본사</th><td>{{위치}}</td></tr>
+      <tr><th>상장 여부</th><td>{{코스피/코스닥/비상장}}</td></tr>
+    </tbody>
+  </table>
+
+  <h2>주요 사업과 서비스</h2>
+  <ul>
+    <li><strong>{{사업/서비스}}</strong>: {{설명, 주요 고객}}</li>
+  </ul>
+
+  <h2>최근 소식</h2>
+  <table>
+    <thead><tr><th style="width:110px">날짜</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td>{{YYYY-MM-DD}}</td><td>{{소식 요약}}<sup><a href="#s2">[2]</a></sup></td></tr>
+    </tbody>
+  </table>
+
+  <h2>인재상과 핵심가치</h2>
+  <blockquote>{{공식 표현 그대로 인용}}</blockquote>
+
+  <h2>지원 직무와의 연결</h2>
+  <p>{{이 회사에서 지원 직무가 하는 일, 관련 사업}}</p>
+
+  <h2>지원 동기 연결 포인트</h2>
+  <div class="grid">
+    <div class="card"><strong>{{포인트 1}}</strong>{{회사 측 근거}} ↔ {{내 경험 근거}}</div>
+    <div class="card"><strong>{{포인트 2}}</strong>{{…}}</div>
+    <div class="card"><strong>{{포인트 3}}</strong>{{…}}</div>
+  </div>
+
+  <h2>면접 예상 질문</h2>
+  <ol>
+    <li>{{질문}} <span style="color:var(--muted)">: {{이 질문이 나올 이유}}</span></li>
+  </ol>
+
+  <h2>출처</h2>
+  <ol class="sources">
+    <li id="s1"><a href="{{URL}}">{{페이지 제목}}</a> (확인 {{YYYY-MM-DD}})</li>
+  </ol>
+</main>
+</body>
+</html>
