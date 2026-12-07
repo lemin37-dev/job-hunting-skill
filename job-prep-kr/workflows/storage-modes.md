@@ -26,6 +26,8 @@ Google Drive 커넥터가 연결되어 있어야 한다. 도구 목록에 Google
 │  ├─ profile          (Google 문서 또는 .md)
 │  ├─ experiences
 │  └─ master-resume
+├─ 공고후보/
+│  └─ <YYYYMMDD>_<직무>.html   (공고 찾기 결과 목록)
 └─ 산출물/
    └─ <회사명>_<YYYYMMDD>/
       ├─ <회사명>_<직무>_공고분석_<YYYYMMDD>.html
