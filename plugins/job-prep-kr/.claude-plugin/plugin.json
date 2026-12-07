@@ -1,0 +1,13 @@
+{
+  "name": "job-prep-kr",
+  "displayName": "국내 취업 준비 도우미",
+  "description": "희망 직무와 키워드로 공고를 찾고, 공고를 분석해 매칭도를 정리하며, 이력서와 자기소개서를 공고에 맞춰 고치고, 지원 기업을 리서치한다.",
+  "version": "0.2.0",
+  "author": {
+    "name": "lemin37-dev",
+    "url": "https://github.com/lemin37-dev"
+  },
+  "homepage": "https://github.com/lemin37-dev/job-hunting-skill",
+  "repository": "https://github.com/lemin37-dev/job-hunting-skill",
+  "keywords": ["취업", "채용", "자기소개서", "이력서", "job-hunting", "korea"]
+}
