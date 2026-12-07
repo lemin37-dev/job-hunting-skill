@@ -1,0 +1,5 @@
+dist/
+__pycache__/
+*.pyc
+# 실제 개인 프로필은 저장소에 넣지 않는다
+profile/
