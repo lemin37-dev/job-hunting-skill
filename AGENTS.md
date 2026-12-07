@@ -23,14 +23,17 @@
 
 ## 구조
 ```
-job-prep-kr/        업로드할 Skill 본체 (SKILL.md가 진입점)
-  workflows/        기능별 절차
-  references/       자소서/이력서 가이드, roles/ 직군별 키워드
-  templates/        프로필·리포트·서류 양식
-  scripts/          count_chars.py(글자 수), make_docx.py(docx 변환)
+.claude-plugin/marketplace.json   마켓플레이스 정의 (저장소 = 마켓플레이스)
+plugins/job-prep-kr/
+  .claude-plugin/plugin.json      플러그인 정의, version
+  skills/job-prep-kr/             Skill 본체 (SKILL.md가 진입점)
+    workflows/        기능별 절차
+    references/       자소서/이력서 가이드, roles/ 직군별 키워드
+    templates/        프로필·리포트·서류 양식
+    scripts/          count_chars.py(글자 수), make_docx.py(docx 변환)
 profile-sample/     가상의 예시 프로필
 tests/README.md     수동 시험 사례
-build.ps1, build.sh dist/job-prep-kr.zip 패키징
+build.ps1, build.sh dist/job-prep-kr.zip 패키징 (수동 업로드 예비용)
 ```
 
 ## 수정할 때 확인할 것
@@ -38,5 +41,7 @@ build.ps1, build.sh dist/job-prep-kr.zip 패키징
 - 기능, 모드, 폴더 구성이 바뀌면 `README.md`도 함께 고친다.
 - 새 직군을 추가하면 `references/roles/<직군>.md`를 만들고 `workflows/profile-setup.md`의 직군 선택지에 추가한다.
 - 동작이 바뀌면 `tests/README.md`의 시험 사례도 갱신한다.
+- Skill 동작이 바뀌는 변경은 `plugins/job-prep-kr/.claude-plugin/plugin.json`의 `version`을 올린다 (기능 추가 0.x.0, 수정 0.0.x). 버전이 같으면 설치된 곳에 업데이트가 가지 않는다.
+- 마켓플레이스 검증: `claude plugin validate .` (Claude Code CLI가 있을 때).
 - 패키징 확인: Windows는 `.\build.ps1`, bash는 `./build.sh`. 결과물은 `dist/job-prep-kr.zip`.
 - `.sh` 파일은 LF 줄바꿈을 유지한다 (`.gitattributes`).
