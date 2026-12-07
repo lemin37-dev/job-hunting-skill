@@ -1,0 +1,16 @@
+{
+  "name": "job-hunting-skill",
+  "description": "국내 취업 준비 도우미 플러그인 모음",
+  "owner": {
+    "name": "lemin37-dev",
+    "url": "https://github.com/lemin37-dev"
+  },
+  "plugins": [
+    {
+      "name": "job-prep-kr",
+      "source": "./plugins/job-prep-kr",
+      "description": "국내 취업 준비 도우미: 공고 찾기, 공고 분석, 이력서/자소서 맞춤 수정, 기업 리서치",
+      "category": "productivity"
+    }
+  ]
+}
